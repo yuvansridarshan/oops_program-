@@ -23,3 +23,74 @@ Open any folder on GitHub to see its program followed by its outputs.
 | 13 | Temperature converter GUI (Swing) | [Exp13_TemperatureConverter](Exp13_TemperatureConverter) |
 | 14 | Music player (JavaFX) | [Exp14_MediaPlayer](Exp14_MediaPlayer) |
 | 15 | Real-time data visualization (JavaFX) | [Exp15_RealTimeDataVisualization](Exp15_RealTimeDataVisualization) |
+
+---
+
+## Running locally on Windows (JDK installed)
+
+Run any experiment directly from the repo folder using `run.bat`:
+
+```bat
+run.bat 1
+```
+
+Or run without a number to see the menu:
+
+```bat
+run.bat
+```
+
+- Experiments **1–10, 12, 13** compile and run with your installed JDK (Exp 10 and Exp 12 automatically start and stop the server for you).
+- Experiment **11** requires the MySQL Connector/J `.jar` in `lib/` (or use Docker below).
+- Experiments **14–15** require JavaFX (`PATH_TO_FX` set to your JavaFX `lib` folder, or use Docker below).
+
+---
+
+## Running the experiments with Docker
+
+Docker provides Java, JavaFX and MySQL, so nothing else has to be installed.
+
+### 1. Install Docker Desktop
+
+Download it from https://www.docker.com/products/docker-desktop and start it.
+
+### 2. Download this repository
+
+```
+git clone https://github.com/yuvansridarshan/oops_program-.git
+cd oops_program-
+```
+
+### 3. Build once
+
+```
+docker compose build
+```
+
+### 4. Run any experiment
+
+```
+docker compose run --rm lab 1
+```
+
+Change the number to run another experiment (1 to 15). Run it without a number to see a menu:
+
+```
+docker compose run --rm lab
+```
+
+| Experiments | What happens |
+|-------------|--------------|
+| 1 – 9 | Runs in the terminal. Type the input and press Enter. |
+| 10 | Starts the socket server, then connects two clients to it. |
+| 11 | Connects to the MySQL database started by Docker (database `college`, table `students`, user `root`, password `password`). |
+| 12 | Starts the RMI server, then asks for the clients (example: `2`, then `C1 2000`, then `C2 1000`). |
+| 13 – 15 | Opens the window in your browser at **http://localhost:6080** |
+
+### When you are done
+
+```
+docker compose down
+```
+
+This stops the MySQL database that Docker started.
